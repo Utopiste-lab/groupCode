@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Sign in')}"><title>Sign in</title></head>
+<body>
+<header th:replace="~{layout :: siteHeader}"></header>
+<main id="main" class="resort-page">
+  <section class="shell auth-layout">
+    <div class="auth-photo">
+      <img th:src="@{/webjars/group8-resort/facilities.webp}" width="1160" height="653" alt="Illustrative resort terrace">
+    </div>
+    <div class="auth-content surface">
+      <p class="eyebrow">Your stay</p>
+      <h1>Sign in</h1>
+      <p class="muted">Access your bookings and membership.</p>
+    <div th:replace="~{layout :: error}"></div>
+      <p th:if="${param.registered != null}" class="alert alert-success" role="status">Account created. Sign in to continue.</p>
+      <p th:if="${param.error != null}" class="alert alert-danger" role="alert">Invalid email or password.</p>
+      <form class="stack" method="post" th:action="@{/login}">
+        <label>Email (required)<input class="form-control" type="email" name="email" autocomplete="username" required></label>
+        <label>Password (required)<input class="form-control" type="password" name="password" autocomplete="current-password" required></label>
+        <button class="btn btn-primary">Sign in</button>
+      </form>
+      <p class="auth-helper">New customer? <a th:href="@{/register}">Create an account</a>.</p>
+    </div>
+  </section>
+</main>
+<footer th:replace="~{layout :: siteFooter}"></footer>
+</body>
+</html>

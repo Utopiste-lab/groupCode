@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Unable to complete the request')}"><title>Unable to complete the request</title></head>
+<body>
+<header th:replace="~{layout :: siteHeader}"></header>
+<main id="main" class="resort-page">
+  <section class="shell page-content">
+    <h1>Unable to complete the request</h1>
+    <div th:replace="~{layout :: error}"></div>
+    <a class="btn btn-primary" th:href="@{/}">Return to the home page</a>
+  </section>
+</main>
+<footer th:replace="~{layout :: siteFooter}"></footer>
+</body>
+</html>

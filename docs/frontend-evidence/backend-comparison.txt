@@ -1,0 +1,6 @@
+compiled Java classes: 72 entries, byte identical
+database migrations: 2 entries, byte identical
+application configuration: 1 entries, byte identical
+dependency JARs: 50 entries, byte identical
+before 60 screenshots 1.7 MiB
+after 60 screenshots 33.5 MiB

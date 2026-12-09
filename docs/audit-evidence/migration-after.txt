@@ -1,0 +1,14 @@
+version	checksum	success
+1	1638635727	1
+2	-2043161512	1
+booking_id	state	attempt_count
+1	SENT	1
+2	SENT	1
+3	SENT	1
+CONSTRAINT_NAME	CHECK_CLAUSE	ENFORCED
+reminder_log_chk_2	(`attempt_count` between 0 and 4)	YES
+chk_reminder_log_state	(`state` in (_utf8mb4\\'READY\\',_utf8mb4\\'SENDING\\',_utf8mb4\\'RETRY_WAIT\\',_utf8mb4\\'SENT\\',_utf8mb4\\'FAILED\\',_utf8mb4\\'DELIVERY_UNKNOWN\\'))	YES
+business_table_count
+9
+foreign_key_count
+7

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Room record')}"><title>Room record</title></head>
+<body class="staff-page">
+<div class="staff-shell">
+  <aside th:replace="~{layout :: staffNav('rooms')}"></aside>
+  <main id="main" class="staff-main">
+    <header class="staff-page-heading">
+      <div><h1>Room record</h1><p>Maintain the details that guests see when they search for a room.</p></div>
+      
+    </header>
+    <div th:replace="~{layout :: error}"></div>
+    <div class="staff-panel editor-page">
+      <form class="stack full-form" data-room-editor method="post" th:action="@{/staff/rooms/{id}(id=${room.id()})}">
+        <div class="field-pair">
+          <label>Room number (required)<input class="form-control" name="number" maxlength="30" th:value="${room.number()}" required></label>
+          <div><label for="room-type">Room type (required)</label><select id="room-type" class="form-select" name="type" required>
+            <option th:each="option : ${types}" th:value="${option}" th:text="${option.displayName()}" th:selected="${option == room.type()}"></option>
+          </select></div>
+        </div>
+        <div class="field-pair">
+          <label>Nightly price in CNY (required)<input class="form-control" type="number" min="0" step="0.01" name="nightlyRate" th:value="${room.nightlyRate()}" required></label>
+          <label>Capacity (required)<input class="form-control" type="number" min="1" name="capacity" th:value="${room.capacity()}" required></label>
+        </div>
+        <label>Room inventory (required)<input class="form-control" type="number" name="inventoryTotal" min="1" max="50" th:value="${room.inventoryTotal()}" required></label>
+        <div><label for="facilities">Facilities</label><textarea id="facilities" class="form-control" name="facilities" rows="3" th:text="${room.facilities()}"></textarea></div>
+        <fieldset class="staff-feature-fieldset"><legend>Room features</legend><div class="feature-options">
+          <label th:each="item : ${amenityOptions}"><input type="checkbox" name="amenities" th:value="${item.name()}" th:checked="${selectedAmenities.contains(item)}" th:attr="data-conflicts=${item.conflicts()}"><span th:text="${item.displayName()}"></span></label>
+        </div></fieldset>
+        <div th:if="${room.id() == 0}"><label for="manual-status">Manual status (required)</label><select id="manual-status" class="form-select" name="status" required>
+          <option th:each="option : ${statuses}" th:value="${option}" th:text="${#strings.replace(option.name(),'_',' ')}" th:selected="${option == room.status()}"></option>
+        </select></div>
+        <button class="btn btn-primary">Save room</button>
+      </form>
+    </div>
+    <p class="staff-return"><a th:href="@{/staff/rooms}">Back to room management</a></p>
+  </main>
+</div>
+</body>
+</html>

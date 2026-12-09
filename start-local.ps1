@@ -7,7 +7,7 @@ if (-not (Test-NetConnection 127.0.0.1 -Port 13318 -InformationLevel Quiet -Warn
 }
 $env:RESORT_DB_URL = 'jdbc:mysql://127.0.0.1:13318/group8_resort?connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true'
 $env:RESORT_DB_USER = 'group8_local'
-$env:RESORT_DB_PASSWORD = 'Group8Local_2026'
+$env:RESORT_DB_PASSWORD = Read-Host 'Enter local MySQL password'
 if (-not (Test-NetConnection 127.0.0.1 -Port 8080 -InformationLevel Quiet -WarningAction SilentlyContinue)) {
   Start-Process 'C:\Program Files\Java\jdk-21.0.11\bin\java.exe' -ArgumentList '-jar',"$PSScriptRoot\target\resort-1.0.0.jar" -WorkingDirectory $PSScriptRoot -WindowStyle Hidden -RedirectStandardOutput "$PSScriptRoot\.local\app.log" -RedirectStandardError "$PSScriptRoot\.local\app-error.log"
 }

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Create a customer account')}"><title>Create a customer account</title></head>
+<body>
+<header th:replace="~{layout :: siteHeader}"></header>
+<main id="main" class="resort-page">
+  <section class="shell auth-layout">
+    <div class="auth-photo">
+      <img th:src="@{/webjars/group8-resort/facilities.webp}" width="1160" height="653" alt="Illustrative resort terrace">
+    </div>
+    <div class="auth-content surface">
+      <p class="eyebrow">Your stay</p>
+      <h1>Create a customer account</h1>
+      <p class="muted">Save your reservations and see them in one place.</p>
+    <div th:replace="~{layout :: error}"></div>
+      <form class="stack" method="post" th:action="@{/register}">
+        <label>Name (required)<input class="form-control" name="name" maxlength="100" th:value="${name}" autocomplete="name" required></label>
+        <label>Email (required)<input class="form-control" type="email" name="email" maxlength="254" th:value="${email}" autocomplete="email" required></label>
+        <label>Password (required)<input class="form-control" name="password" type="password" minlength="8" autocomplete="new-password" aria-describedby="password-rules" required></label>
+        <p id="password-rules" class="form-text m-0">Use at least eight characters, including a letter and a number.</p>
+        <button class="btn btn-primary">Register</button>
+      </form>
+      <p class="auth-helper">Already registered? <a th:href="@{/login}">Sign in</a>.</p>
+    </div>
+  </section>
+</main>
+<footer th:replace="~{layout :: siteFooter}"></footer>
+</body>
+</html>

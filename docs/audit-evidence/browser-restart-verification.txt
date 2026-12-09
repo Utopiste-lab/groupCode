@@ -1,0 +1,3 @@
+Booking 1: HTTP 200, CONFIRMED, receipt CNY 640.00; expected request state retained
+Booking 2: HTTP 200, CONFIRMED, receipt CNY 108.00; expected request state retained
+Booking 3: HTTP 200, CONFIRMED, receipt CNY 108.00; expected request state retained

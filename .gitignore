@@ -16,3 +16,8 @@ target/
 Thumbs.db
 
 *.pid
+
+# Local database and machine-specific launch scripts
+.local/
+/start-local.ps1
+/start-local.cmd

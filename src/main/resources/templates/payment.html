@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Booking payment')}"><title>Booking payment</title></head>
+<body>
+<header th:replace="~{layout :: siteHeader}"></header>
+<main id="main" class="resort-page">
+  <section class="shell page-content" th:with="booking=${details.booking()}">
+    <a class="back-link" th:href="@{/customer/bookings/{id}(id=${booking.id()})}">← Booking details</a>
+    <p class="eyebrow">Reservation</p><h1>Booking payment</h1>
+    <div th:replace="~{layout :: error}"></div>
+    <div class="split-layout">
+      <form class="surface stack full-form" method="post" th:action="@{/customer/bookings/{id}/payment(id=${booking.id()})}">
+        <h2 class="form-title">Choose a payment method</h2>
+        <p class="form-text m-0">This is a simulated payment. No card or payment credentials are required.</p>
+        <input type="hidden" name="amount" th:value="${booking.quotedTotal().toPlainString()}">
+        <div th:replace="~{layout :: methods}"></div>
+        <button class="btn btn-primary">Submit payment</button>
+      </form>
+      <aside class="surface reservation-panel">
+        <p class="eyebrow" th:text="${'Booking #' + booking.id()}"></p>
+        <h2 class="form-title">Amount due</h2>
+        <p class="display-price" th:text="${'CNY ' + booking.quotedTotal().toPlainString()}"></p>
+        <dl class="key-values mb-0">
+          <dt>Room</dt><dd th:text="${booking.displayName()}"></dd>
+          <dt>Check-in</dt><dd th:text="${booking.dates().checkIn()}"></dd>
+          <dt>Check-out</dt><dd th:text="${booking.dates().checkOut()}"></dd>
+        </dl>
+      </aside>
+    </div>
+  </section>
+</main>
+<footer th:replace="~{layout :: siteFooter}"></footer>
+</body>
+</html>

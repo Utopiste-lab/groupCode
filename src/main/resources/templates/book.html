@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Reserve a room')}"><title>Reserve a room</title></head>
+<body>
+<header th:replace="~{layout :: siteHeader}"></header>
+<main id="main" class="resort-page">
+  <section class="shell page-content">
+    <a class="back-link" th:href="@{/rooms/{id}(id=${room.id()},checkIn=${form.dates().checkIn()},checkOut=${form.dates().checkOut()},guests=1)}">← Room details</a>
+    <p class="eyebrow">Reservation</p><h1>Reserve your stay</h1>
+    <div th:replace="~{layout :: error}"></div>
+    <div class="split-layout guest-booking-layout">
+      <form id="reservation-form" class="surface full-form reservation-form" data-reservation-form method="post" th:action="@{/customer/bookings}" th:attr="data-unit-rate=${unitRate}">
+        <input type="hidden" name="roomId" th:value="${room.id()}">
+        <h2 class="form-title">Your dates</h2>
+        <div class="field-pair stay-fields">
+          <label>Check-in (required)<input class="form-control" type="text" data-calendar placeholder="YYYY-MM-DD" pattern="[0-9]{4}-[0-9]{2}-[0-9]{2}" autocomplete="off" name="checkIn" th:value="${form.dates().checkIn()}" required></label>
+          <output class="stay-length" data-stay-length aria-live="polite" aria-label="Total stay"><span data-night-count>—</span><span data-night-label>nights</span></output>
+          <label>Check-out (required)<input class="form-control" type="text" data-calendar placeholder="YYYY-MM-DD" pattern="[0-9]{4}-[0-9]{2}-[0-9]{2}" autocomplete="off" name="checkOut" th:value="${form.dates().checkOut()}" required></label>
+        </div>
+        <section class="guest-information" aria-labelledby="guest-info-title">
+          <div class="guest-information-heading"><div><h2 id="guest-info-title" class="form-title">Guest details</h2><p>Names must match the valid ID used at check-in.</p></div><button type="button" class="add-guest-button" data-add-guest>+ Add guest <span>(optional)</span></button></div>
+          <p class="guest-limit-message" data-guest-limit role="status" aria-live="polite"></p>
+          <div class="guest-name-list" data-guest-list>
+            <div th:each="name, row : ${guestNames}" class="guest-name-row">
+              <span class="guest-row-title" th:text="${'Guest ' + (row.index + 1)}"></span>
+              <div class="guest-name-field"><label class="booking-float-field"><span th:text="${row.index == 0 ? 'Guest name (required)' : 'Guest ' + (row.index + 1) + ' name (required)'}"></span><input class="form-control" name="guestNames" autocomplete="name" maxlength="100" th:value="${name}" placeholder="One guest name per room" required></label><button th:if="${row.index > 0}" type="button" class="remove-guest-button" data-remove-guest th:attr="aria-label=${'Remove Guest ' + (row.index + 1)}">−</button></div>
+            </div>
+          </div>
+          <div class="booking-contact-fields">
+            <div><label class="booking-float-field"><span>Contact email (required)</span><input class="form-control" type="email" name="contactEmail" autocomplete="email" maxlength="254" th:value="${form.contactEmail()}" placeholder="Email address" required></label><p class="form-text">Your booking confirmation will be sent here.</p></div>
+            <div class="booking-float-field booking-phone-field"><label for="booking-phone">Phone number (required)</label><div class="booking-phone-input"><select class="form-select" name="callingCode" aria-label="Calling code"><option th:each="code : ${callingCodes}" th:value="${code}" th:text="${code}" th:selected="${code == callingCode}"></option></select><input id="booking-phone" class="form-control" type="tel" name="phoneNumber" autocomplete="tel-national" inputmode="tel" pattern="[0-9 ()-]{6,20}" maxlength="20" th:value="${phoneNumber}" placeholder="Phone number" required></div></div>
+          </div>
+        </section>
+        <label for="specialRequest">Special request (optional)</label><textarea id="specialRequest" class="form-control" name="specialRequest" maxlength="500" rows="3" th:text="${form.specialRequest()}" aria-describedby="note-help"></textarea>
+        <p id="note-help" class="form-text">Up to 500 characters. Requests are subject to availability.</p>
+        <button class="btn btn-primary" data-hold-rooms type="submit">Hold rooms for 10 minutes</button>
+      </form>
+      <aside class="summary-card booking-room-summary" aria-label="Selected room">
+        <img alt="Illustrative room interior" th:src="@{${'/webjars/group8-resort/' + room.imageFile()}}" width="1160" height="773">
+        <div class="surface summary-body">
+          <p class="eyebrow" th:text="${room.type().displayName()}"></p><h2 class="form-title" th:text="${room.displayName()}"></h2>
+          <p class="muted">Choose the number of rooms for your stay.</p>
+          <div class="room-quantity-panel"><label for="room-quantity">Rooms</label><select id="room-quantity" class="form-select" name="roomQuantity" form="reservation-form" data-room-quantity required>
+            <option th:if="${availableRooms == 0}" value="0">No rooms available</option>
+            <option th:if="${availableRooms > 0}" th:each="count : ${#numbers.sequence(1, availableRooms)}" th:value="${count}" th:text="${count + (count == 1 ? ' room' : ' rooms')}" th:selected="${count == selectedRoomQuantity}"></option>
+          </select></div>
+          <p class="room-stock-note" data-room-stock role="status" th:text="${availableRooms == 1 ? 'Only 1 room left for your dates' : availableRooms + ' rooms available for your dates'}"></p>
+          <div class="booking-estimate"><span>Estimated total</span><strong data-booking-total></strong><p data-booking-calculation></p></div>
+          <p class="form-text mb-0">Your final price, including any member discount, is confirmed when the hold is created.</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+</main>
+<footer th:replace="~{layout :: siteFooter}"></footer>
+</body>
+</html>

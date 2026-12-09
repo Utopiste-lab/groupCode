@@ -1,0 +1,6 @@
+Archive: C:\Users\54555\Group8_Stage3.zip
+SHA-256: c2c20eed9a49471e2e3dd1741657c22d3ce1b88571432094b46cfeee1e61ab05
+Modified: ['README.md', 'docs/requirements.md', 'docs/source-inventory.md', 'docs/test-results.md', 'src/main/java/group8/resort/domain/ReminderState.java', 'src/main/java/group8/resort/repository/ReminderRepository.java', 'src/main/java/group8/resort/service/PaymentService.java', 'src/main/java/group8/resort/service/ReminderService.java', 'src/main/java/group8/resort/service/StaffService.java', 'src/test/java/group8/resort/ResortMySqlTest.java']
+Added: ['docs/REPAIR_REPORT.md', 'docs/pre_repair_surefire_reports/TEST-group8.resort.ResortMySqlTest.xml', 'docs/pre_repair_surefire_reports/group8.resort.ResortMySqlTest.txt', 'src/main/resources/db/migration/V2__add_delivery_unknown_reminder_state.sql']
+Missing: []
+V1 byte-identical: True

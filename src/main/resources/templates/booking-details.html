@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Booking details')}"><title>Booking details</title></head>
+<body>
+<header th:replace="~{layout :: siteHeader}"></header>
+<main id="main" class="resort-page">
+  <section class="shell page-content" th:with="booking=${details.booking()}, receipt=${details.receipt()}, request=${details.request()}">
+    <a class="back-link" th:href="@{/customer/bookings}">Back to booking history</a>
+    <p class="eyebrow">Booking details</p><h1 th:text="${'Booking #' + booking.id()}">Booking details</h1>
+    <div th:replace="~{layout :: error}"></div>
+    <div class="split-layout">
+      <div class="content-stack">
+        <section class="surface">
+          <h2 class="form-title">Your reservation</h2>
+          <dl class="detail-facts">
+            <div><dt>Room</dt><dd th:text="${booking.displayName()}"></dd></div>
+            <div><dt>Stay</dt><dd th:text="${booking.dates().checkIn() + ' to ' + booking.dates().checkOut()}"></dd></div>
+            <div><dt>Rooms</dt><dd th:text="${booking.roomQuantity()}"></dd></div><div><dt>Guest names</dt><dd><span th:each="name, row : ${booking.guestNames()}" th:text="${name + (row.last ? '' : ', ')}"></span></dd></div><div th:if="${booking.contactPhone() != null}"><dt>Phone</dt><dd th:text="${booking.contactPhone()}"></dd></div>
+            <div><dt>Contact email</dt><dd th:text="${booking.contactEmail()}"></dd></div>
+          </dl>
+        </section>
+        <section class="surface" id="special-request">
+          <h2 class="form-title">Special request</h2>
+          <p th:if="${request == null}" class="mb-0 muted">No special request submitted.</p>
+          <p th:if="${request != null}" class="note" th:text="${request.text()}"></p>
+          <p th:if="${request != null}" class="status-chip mb-0" th:attr="data-status=${request.status()}" th:text="${'Status ' + request.status()}"></p>
+        </section>
+      </div>
+      <aside class="surface reservation-panel">
+        <p class="eyebrow">Total</p>
+        <p class="display-price" th:text="${'CNY ' + booking.quotedTotal().toPlainString()}"></p>
+        <dl class="key-values payment-facts">
+          <dt>Booking status</dt><dd><span class="status-chip" th:attr="data-status=${booking.status()}" th:text="${booking.status()}"></span></dd>
+          <dt>Payment status</dt><dd th:text="${receipt == null ? 'Unpaid' : 'Paid'}"></dd>
+          <dt th:if="${details.payable()}">Hold expires (UTC)</dt>
+          <dd th:if="${details.payable()}" class="hold-expiry" th:text="${booking.holdUntil()}"></dd>
+        </dl>
+        <p th:if="${booking.status().name() == 'PENDING_PAYMENT' and !details.payable()}" class="alert alert-warning">The hold has elapsed.</p>
+        <a th:if="${details.payable()}" class="btn btn-primary w-100" th:href="@{/customer/bookings/{id}/payment(id=${booking.id()})}">Make payment</a>
+        <section th:if="${receipt != null}" class="receipt">
+          <h2 class="form-title">Payment receipt</h2>
+          <p th:text="${'Booking #' + receipt.bookingId() + ' · CNY ' + receipt.amount().toPlainString() + ' · ' + receipt.method()}"></p>
+          <p class="muted mb-0" th:text="${'Paid at (UTC) ' + receipt.paidAt()}"></p>
+        </section>
+      </aside>
+    </div>
+  </section>
+</main>
+<footer th:replace="~{layout :: siteFooter}"></footer>
+</body>
+</html>

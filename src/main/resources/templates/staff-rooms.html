@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Room management')}"><title>Room management</title></head>
+<body class="staff-page">
+<div class="staff-shell">
+  <aside th:replace="~{layout :: staffNav('rooms')}"></aside>
+  <main id="main" class="staff-main">
+    <header class="staff-page-heading">
+      <div><h1>Room management</h1><p>Manage every room unit and check remaining inventory for a stay.</p></div>
+      <a class="btn btn-primary" th:href="@{/staff/rooms/new}" data-room-editor-link>Add room</a>
+    </header>
+    <div th:replace="~{layout :: error}"></div>
+    <form class="staff-panel staff-filters" method="get" th:action="@{/staff/rooms}">
+      <label>Check-in date<input class="form-control" type="text" data-calendar placeholder="YYYY-MM-DD" pattern="[0-9]{4}-[0-9]{2}-[0-9]{2}" autocomplete="off" name="date" th:value="${date}" required></label>
+      <label>Check-out date<input class="form-control" type="text" data-calendar placeholder="YYYY-MM-DD" pattern="[0-9]{4}-[0-9]{2}-[0-9]{2}" autocomplete="off" name="checkOut" th:value="${checkOut}" required></label>
+      <button class="btn btn-outline-primary">Show availability</button>
+    </form>
+    <div class="staff-stock-summary" aria-label="Inventory summary"><div class="staff-panel"><span>Total room units</span><strong th:text="${totalUnits}"></strong></div><div class="staff-panel"><span>Reserved for this stay</span><strong th:text="${reservedUnits}"></strong></div><div class="staff-panel"><span>Available for this stay</span><strong th:text="${availableUnits}"></strong></div></div>
+    <p class="staff-stock-help">Each numbered unit belongs to the room category shown below. Availability covers every night from check-in to check-out and includes active payment holds. Rooms under maintenance are unavailable.</p>
+    <p th:if="${rooms.isEmpty()}" class="staff-panel empty-state">No rooms in the catalogue.</p>
+    <div th:unless="${rooms.isEmpty()}" class="staff-panel table-panel">
+      <div class="table-panel-heading">
+        <h2>Room inventory</h2><span th:text="${totalUnits + ' room units · ' + rooms.size() + ' inventory groups'}"></span>
+      </div>
+      <div class="table-responsive admin-scroll" role="region" aria-label="Room inventory table" tabindex="0">
+        <table class="table align-middle admin-table room-table">
+          <thead><tr><th scope="col">Room</th><th scope="col">Type</th><th scope="col">Nightly price</th><th scope="col">Capacity</th><th scope="col">Total</th><th scope="col">Reserved</th><th scope="col">Available</th><th scope="col">Manual status</th><th scope="col">Actions</th></tr></thead>
+          <tbody><tr th:each="room : ${rooms}" th:with="stock=${inventory.get(room.id())}">
+            <th scope="row"><span th:text="${room.displayName()}"></span><span class="cell-secondary" th:text="${'Inventory group ' + room.number()}"></span><ul class="staff-unit-list" aria-label="Room units"><li th:each="unit : ${stock.units()}" th:text="${unit}"></li></ul></th><td th:text="${room.type().displayName()}"></td>
+            <td class="tabular" th:text="${'CNY ' + room.nightlyRate().toPlainString()}"></td><td th:text="${room.capacity()}"></td>
+            <td class="tabular" th:text="${stock.total()}"></td><td class="tabular" th:text="${stock.reserved()}"></td><td><span class="status-chip" th:attr="data-status=${stock.available() > 0 ? 'AVAILABLE' : 'UNAVAILABLE'}" th:text="${stock.available()}"></span></td>
+            <td><form class="table-form" method="post" th:action="@{/staff/rooms/{id}/status(id=${room.id()})}">
+              <label class="visually-hidden" th:for="${'room-status-' + room.id()}" th:text="${'Status for room ' + room.number()}"></label>
+              <select class="form-select form-select-sm" name="status" th:id="${'room-status-' + room.id()}">
+                <option th:each="option : ${T(group8.resort.domain.RoomStatus).values()}" th:value="${option}" th:text="${#strings.replace(option.name(),'_',' ')}" th:selected="${option == room.status()}"></option>
+              </select><button class="btn btn-outline-primary btn-sm">Save</button>
+            </form></td>
+            <td><div class="table-form">
+              <a class="btn btn-outline-secondary btn-sm" th:href="@{/staff/rooms/{id}(id=${room.id()})}" data-room-editor-link>Edit</a>
+              <form method="post" th:action="@{/staff/rooms/{id}/delete(id=${room.id()})}" th:attr="data-remove-room=${room.number()}">
+                <button class="btn btn-outline-danger btn-sm">Remove</button>
+              </form>
+            </div></td>
+          </tr></tbody>
+        </table>
+      </div>
+    </div>
+    <dialog id="room-editor-dialog" class="admin-dialog" aria-labelledby="room-editor-title">
+      <div class="dialog-heading"><h2 id="room-editor-title">Room record</h2>
+        <button type="button" class="btn btn-outline-secondary btn-sm" data-close-dialog>Close</button>
+      </div>
+      <div data-editor-content></div>
+    </dialog>
+    <dialog id="room-remove-dialog" class="admin-dialog" aria-labelledby="room-remove-title">
+      <h2 id="room-remove-title">Remove room?</h2>
+      <p>Room <strong data-remove-number></strong> will be removed from the catalogue.</p>
+      <div class="dialog-actions">
+        <button type="button" class="btn btn-outline-secondary" data-close-dialog autofocus>Cancel</button>
+        <button type="button" class="btn btn-danger" data-confirm-remove>Confirm removal</button>
+      </div>
+    </dialog>
+  </main>
+</div>
+</body>
+</html>

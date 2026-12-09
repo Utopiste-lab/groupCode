@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Staff dashboard')}"><title>Staff dashboard</title></head>
+<body class="staff-page">
+<div class="staff-shell">
+  <aside th:replace="~{layout :: staffNav('overview')}"></aside>
+  <main id="main" class="staff-main">
+    <header class="staff-page-heading">
+      <div><h1>Staff dashboard</h1><p>Manage the resort’s rooms, reservations and guest requests.</p></div>
+      
+    </header>
+    <div th:replace="~{layout :: error}"></div>
+    <div class="staff-overview">
+      <article class="staff-panel staff-task">
+        <h2>Room inventory</h2>
+        <p>Maintain the room catalogue, rates, capacity and availability.</p>
+        <a class="text-link" th:href="@{/staff/rooms}">Manage rooms <span aria-hidden="true">→</span></a>
+      </article>
+      <article class="staff-panel staff-task">
+        <h2>Reservations</h2>
+        <p>Find bookings by customer, stay date or confirmation status.</p>
+        <a class="text-link" th:href="@{/staff/bookings}">Search bookings <span aria-hidden="true">→</span></a>
+      </article>
+      <article class="staff-panel staff-task">
+        <h2>Guest requests</h2>
+        <p>Review special requests and update their handling status.</p>
+        <a class="text-link" th:href="@{/staff/requests}">Manage special requests <span aria-hidden="true">→</span></a>
+      </article>
+    </div>
+  </main>
+</div>
+</body>
+</html>

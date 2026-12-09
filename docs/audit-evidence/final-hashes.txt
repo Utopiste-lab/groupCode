@@ -1,0 +1,3 @@
+00BF0FB6D2C927CCFF2248F1C8843633698F82F876BF4A00D41E157F0EAD19B0 C:\Users\54555\Group8_Stage3_Repaired_Source\Group8_Stage3\src\main\resources\db\migration\V1__create_core_schema.sql
+A5B63D21FED4F254CA1A24D055AAC7BD77F1F2BC6983769218AF0C8A9F95E7F5 C:\Users\54555\Group8_Stage3_Repaired_Source\Group8_Stage3\src\main\resources\db\migration\V2__add_delivery_unknown_reminder_state.sql
+C3D5635C95F08A9274FE82FF76689FDC6FE2BE201960D3BF0CA67C74C1C7EDAC C:\Users\54555\Group8_Stage3_Repaired_Source\Group8_Stage3\target\resort-1.0.0.jar

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Book a Stay')}"><title>Book a Stay</title></head>
+<body>
+<header th:replace="~{layout :: siteHeader}"></header>
+<main id="main" class="listing-page">
+<section class="shell search-results">
+    <div th:replace="~{layout :: error}"></div>
+    <h1 class="visually-hidden">Book a Stay</h1>
+    <form class="booking-filters" data-booking-filters method="get" th:action="@{/rooms}">
+      <div class="booking-dates-row">
+        <span class="booking-row-label">Dates</span>
+        <div class="booking-date-range">
+          <label><span class="visually-hidden">Check-in (required)</span><input class="form-control" type="text" data-calendar placeholder="YYYY-MM-DD" pattern="[0-9]{4}-[0-9]{2}-[0-9]{2}" autocomplete="off" name="checkIn" th:value="${checkIn}" required></label>
+          <span class="date-range-to">to</span>
+          <label><span class="visually-hidden">Check-out (required)</span><input class="form-control" type="text" data-calendar placeholder="YYYY-MM-DD" pattern="[0-9]{4}-[0-9]{2}-[0-9]{2}" autocomplete="off" name="checkOut" th:value="${checkOut}" required></label>
+        </div>
+        <output class="booking-night-count" data-stay-length aria-live="polite" aria-label="Total stay"><span data-night-count>—</span> <span data-night-label>nights</span></output>
+
+        <input type="hidden" name="guests" th:value="${guests}">
+        <input type="hidden" name="sort" th:value="${sort}">
+      </div>
+      <fieldset class="booking-price-row">
+        <legend>Price <span>(per night)</span></legend>
+        <div class="booking-price-options">
+          <label><input type="radio" name="priceRange" value="all" th:checked="${priceRange == 'all'}"><span>Any price</span></label>
+          <label title="Up to and including CNY 100"><input type="radio" name="priceRange" value="0-100" th:checked="${priceRange == '0-100'}"><span>CNY 0–100</span></label>
+          <label title="Above CNY 100, up to and including CNY 200"><input type="radio" name="priceRange" value="100-200" th:checked="${priceRange == '100-200'}"><span>CNY 100–200</span></label>
+          <label><input type="radio" name="priceRange" value="200-plus" th:checked="${priceRange == '200-plus'}"><span>Over CNY 200</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="booking-price-row booking-amenity-row">
+        <legend>Features</legend>
+        <div class="feature-options">
+          <label th:each="item : ${amenityOptions}"><input type="checkbox" name="amenities" th:value="${item.name()}" th:checked="${selectedAmenities.contains(item)}" th:attr="data-conflicts=${item.conflicts()}"><span th:text="${item.displayName()}"></span></label>
+        </div>
+      </fieldset>
+      <fieldset class="booking-price-row booking-type-row">
+        <legend>Room type</legend>
+        <div class="booking-price-options">
+          <label><input type="radio" name="type" value="" th:checked="${type == null}"><span>Any type</span></label>
+          <label><input type="radio" name="type" value="STANDARD" th:checked="${type != null and type.name() == 'STANDARD'}"><span>Standard</span></label>
+          <label><input type="radio" name="type" value="FAMILY" th:checked="${type != null and type.name() == 'FAMILY'}"><span>Double</span></label>
+          <label><input type="radio" name="type" value="DELUXE" th:checked="${type != null and type.name() == 'DELUXE'}"><span>Deluxe</span></label>
+          <label class="themed-type-choice"><input type="radio" name="type" value="THEMED" th:checked="${type != null and type.name() == 'THEMED'}"><span>Themed</span></label>
+        </div>
+        <button class="btn btn-primary booking-search-button" type="submit">Search</button>
+      </fieldset>
+    </form>
+    <div th:if="${rooms != null}" class="section-heading result-heading">
+      <h2 th:text="${'Available rooms'}"></h2>
+      <p th:text="${rooms.size() + (rooms.size() == 1 ? ' room' : ' rooms')}"></p>
+    </div>
+    <form class="room-sort-bar" method="get" th:action="@{/rooms}" aria-label="Sort rooms">
+      <span>Sort by:</span>
+      <input type="hidden" name="checkIn" th:value="${checkIn}">
+      <input type="hidden" name="checkOut" th:value="${checkOut}">
+      <input type="hidden" name="type" th:value="${type}">
+      <input type="hidden" name="guests" th:value="${guests}">
+      <input type="hidden" name="priceRange" th:value="${priceRange}">
+      <input th:each="item : ${selectedAmenities}" type="hidden" name="amenities" th:value="${item.name()}">
+      <button type="submit" name="sort" value="default" th:classappend="${sort == 'default'} ? 'is-active'" th:attr="aria-pressed=${sort == 'default'}">Default</button>
+      <button type="submit" name="sort" th:value="${sort == 'price-asc' ? 'price-desc' : 'price-asc'}" th:classappend="${sort != 'default'} ? 'is-active'" th:attr="aria-pressed=${sort != 'default'},aria-label=${sort == 'price-asc' ? 'Price, ascending. Click to sort descending' : (sort == 'price-desc' ? 'Price, descending. Click to sort ascending' : 'Sort by price ascending')}"><span>Price</span> <span aria-hidden="true" th:text="${sort == 'price-desc' ? '↓' : '↑'}">↑</span></button>
+    </form>
+    <p th:if="${rooms != null and rooms.isEmpty()}" class="surface empty-state" role="status">No rooms available</p>
+    <div th:if="${rooms != null and !rooms.isEmpty()}" class="room-grid room-list">
+      <article th:each="room : ${rooms}" class="room-card">
+        <img alt="" width="1160" height="773" loading="lazy"
+             th:src="@{${'/webjars/group8-resort/' + room.imageFile()}}">
+        <div class="room-card-body">
+          <div class="room-list-info">
+            <p class="eyebrow" th:text="${room.type().displayName()}"></p>
+            <h3><a th:href="@{/rooms/{id}(id=${room.id()},checkIn=${checkIn},checkOut=${checkOut},guests=${guests})}" th:text="${room.displayName()}"></a></h3>
+            <ul class="room-summary-tags" aria-label="Room layout and capacity">
+              <li th:each="tag : ${room.listingTags()}" th:text="${tag}"></li>
+            </ul>
+          </div>
+          <div class="room-list-offer">
+            <p class="room-list-price"><strong th:text="${'CNY ' + room.nightlyRate().toPlainString()}"></strong><span> / night</span></p>
+            <a class="btn room-details-button" th:href="@{/rooms/{id}(id=${room.id()},checkIn=${checkIn},checkOut=${checkOut},guests=${guests})}" th:attr="aria-label=${'View details for ' + room.displayName()}">View details</a>
+          </div>
+        </div>
+      </article>
+    </div>
+    <p th:if="${rooms != null and !rooms.isEmpty()}" class="image-note">Room images are illustrative; themed room images are AI-generated.</p>
+  </section>
+</main>
+<footer th:replace="~{layout :: siteFooter}"></footer>
+</body>
+</html>
+
+

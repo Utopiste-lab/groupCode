@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Holiday Resort Booking')}"><title>Holiday Resort Booking</title></head>
+<body>
+<header th:replace="~{layout :: siteHeader}"></header>
+<main id="main" class="home-page">
+  <section class="hero" aria-labelledby="hero-title">
+    <img class="hero-photo" th:src="@{/webjars/group8-resort/hero.webp}" alt="" width="1860" height="846" fetchpriority="high">
+    <div class="shell hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow">Möbius Holiday Resort</p>
+        <h1 id="hero-title" class="hero-title-enter">A little closer<br>to <em>nature.</em></h1>
+        <p class="hero-typewriter" data-typewriter data-text="Find a room for your next quiet escape."><span class="visually-hidden">Find a room for your next quiet escape.</span><span class="typewriter-visual" aria-hidden="true"><span data-typed-text>Find a room for your next quiet escape.</span><span class="typewriter-cursor"></span></span></p>
+      </div>
+    </div>
+  </section>
+  <section id="availability" class="shell home-search" aria-labelledby="availability-title">
+    <div class="search-panel">
+      <h2 id="availability-title">Find your stay</h2>
+      <form class="search-grid home-filters" method="get" th:action="@{/rooms}" data-home-search>
+        <div class="stay-fields">
+        <label>Check-in (required)<input class="form-control" type="text" data-calendar placeholder="YYYY-MM-DD" pattern="[0-9]{4}-[0-9]{2}-[0-9]{2}" autocomplete="off" name="checkIn" required></label>
+          <output class="stay-length" data-stay-length aria-live="polite" aria-label="Total stay"><span data-night-count>—</span><span data-night-label>nights</span></output>
+        <label>Check-out (required)<input class="form-control" type="text" data-calendar placeholder="YYYY-MM-DD" pattern="[0-9]{4}-[0-9]{2}-[0-9]{2}" autocomplete="off" name="checkOut" required></label>
+        </div>
+        <div><label for="home-type">Room type</label><select id="home-type" class="form-select" name="type">
+          <option value="">All types</option><option value="STANDARD">Standard</option><option value="DELUXE">Deluxe</option><option value="FAMILY">Double</option><option value="THEMED">Themed</option>
+        </select></div>
+        <label>Guests (required)<input class="form-control" type="number" name="guests" min="1" value="2" required></label>
+        <button class="btn btn-primary" type="submit">Check availability <span aria-hidden="true">→</span></button>
+      </form>
+    </div>
+  </section>
+  <section class="shell section-space" aria-labelledby="rooms-title">
+    <div class="section-heading">
+      <div><p class="eyebrow">Rooms &amp; suites</p><h2 id="rooms-title">Space to unwind.</h2></div>
+      <a class="text-link" th:href="@{/rooms}">Explore all rooms <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="room-grid">
+      <article class="room-card">
+        <img th:src="@{/webjars/group8-resort/standard.webp}" alt="Illustrative standard twin room" width="1160" height="773" loading="lazy">
+        <div class="room-card-body"><h3>Standard</h3><p>A restful retreat for a short break.</p><a class="text-link" href="#availability" data-room-type="STANDARD">Find standard rooms <span aria-hidden="true">→</span></a></div>
+      </article>
+      <article class="room-card">
+        <img th:src="@{/webjars/group8-resort/deluxe.webp}" alt="Illustrative deluxe king room" width="1160" height="773" loading="lazy">
+        <div class="room-card-body"><h3>Deluxe</h3><p>A little more space to settle in.</p><a class="text-link" href="#availability" data-room-type="DELUXE">Find deluxe rooms <span aria-hidden="true">→</span></a></div>
+      </article>
+      <article class="room-card">
+        <img th:src="@{/webjars/group8-resort/family.webp}" alt="Illustrative double room with a lounge" width="1160" height="773" loading="lazy">
+        <div class="room-card-body"><h3>Double</h3><p>Room to spend time together.</p><a class="text-link" href="#availability" data-room-type="FAMILY">Find double rooms <span aria-hidden="true">→</span></a></div>
+      </article>
+    </div>
+    <div class="themed-discovery"><div><p class="eyebrow">A stay with a story</p><h2>Find your kind of escape.</h2><p>Sea-view mornings, woodland hideaways and little adventures. Discover six individually styled themed rooms.</p></div><a class="btn btn-primary" th:href="@{/rooms(type='THEMED')}">Explore themed rooms <span aria-hidden="true">→</span></a></div>
+    <p class="image-note">Room images are illustrative; themed room images are AI-generated.</p>
+  </section>
+</main>
+<footer th:replace="~{layout :: siteFooter}"></footer>
+</body>
+</html>
+
+

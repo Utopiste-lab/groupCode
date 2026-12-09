@@ -1,0 +1,11 @@
+Membership page photography, downloaded from Pexels on 2026-12-03.
+
+Hero: Jimmyk photos — Modern Hotel Lounge with Sleek Interior Design
+https://www.pexels.com/photo/modern-hotel-lounge-with-sleek-interior-design-35465045/
+https://images.pexels.com/photos/35465045/pexels-photo-35465045.jpeg
+
+Editorial photograph: Musa Ortaç — Elegant Luxury Hotel Lobby with Warm Ambiance
+https://www.pexels.com/photo/elegant-luxury-hotel-lobby-with-warm-ambiance-31080809/
+https://images.pexels.com/photos/31080809/pexels-photo-31080809.jpeg
+
+Stored locally as membership-hero.webp and membership-lounge.webp. No generated images used for this page.

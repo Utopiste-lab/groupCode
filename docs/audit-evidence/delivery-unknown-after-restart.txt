@@ -1,0 +1,10 @@
+version	success
+1	1
+2	1
+booking_id	state	attempt_count	last_error	lease_cleared	no_retry
+4	DELIVERY_UNKNOWN	1	Expired dispatch lease. SMTP outcome unknown. Review required.	1	1
+booking_id	status	amount	reminder_state	attempt_count
+1	CONFIRMED	640.00	SENT	1
+2	CONFIRMED	108.00	SENT	1
+3	CONFIRMED	108.00	SENT	1
+4	CONFIRMED	120.00	DELIVERY_UNKNOWN	1

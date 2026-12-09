@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('My account')}"><title>My account</title></head>
+<body>
+<header th:replace="~{layout :: siteHeader}"></header>
+<main id="main" class="resort-page">
+  <section class="shell page-content">
+    <p class="eyebrow">Your stay</p><h1>My account</h1>
+    <div th:replace="~{layout :: error}"></div>
+    <div class="account-feature">
+      <div>
+        <h2>Your reservations</h2>
+        <p>Find booking details, receipts and updates to your special requests.</p>
+        <a class="btn btn-light-outline" th:href="@{/customer/bookings}">Booking history and special requests</a>
+      </div>
+      <img th:src="@{/webjars/group8-resort/deluxe.webp}" alt="Illustrative deluxe guest room" width="1160" height="773">
+    </div>
+    <div class="account-grid">
+      <article class="surface">
+        <h2 class="form-title">Membership</h2>
+        <p class="status-chip" th:attr="data-status=${membership.active() ? 'AVAILABLE' : 'INACTIVE'}"
+           th:text="${membership.active() ? 'Membership active' : 'Membership inactive'}"></p>
+        <p th:if="${membership.active()}" th:text="${'Active since ' + membership.startDate()}"></p>
+        <p th:if="${membership.active()}" th:text="${membership.tierName() + ' · ' + membership.discountPercent() + '% off room charges'}"></p><p th:if="${membership.active()}" th:text="${membership.paidNights() + ' paid nights accumulated'}"></p><p th:unless="${membership.active()}">Join for CNY 99.00, then unlock 10–20% off room charges.</p>
+        <a class="text-link" th:href="@{/customer/membership}">Membership <span aria-hidden="true">→</span></a>
+      </article>
+      <article class="surface">
+        <h2 class="form-title">Plan another stay</h2>
+        <p>Search available rooms by date and guest count.</p>
+        <a class="text-link" th:href="@{/rooms}">Search rooms <span aria-hidden="true">→</span></a>
+      </article>
+    </div>
+  </section>
+</main>
+<footer th:replace="~{layout :: siteFooter}"></footer>
+</body>
+</html>

@@ -1,0 +1,1 @@
+ERROR 3819 (HY000) at line 1: Check constraint 'chk_reminder_log_state' is violated.

@@ -1,0 +1,13 @@
+Theme room design references
+
+The six rooms are original concept rooms for this local prototype, with AI-generated images and original names, descriptions and example prices. They are not listings for the referenced hotels. Booking information remains unchanged.
+
+Research inspirations:
+Soneva overwater villas: https://soneva.com/resorts/soneva-fushi/villas/overwater-villas/
+Disneyland Paris signature themed suites: https://www.disneylandparis.com/en-int/hotel-club-rooms
+Six Senses Qing Cheng Mountain natural resort setting: https://www.sixsenses.com/en/hotels-resorts/asia-the-pacific/china/qing-cheng-mountain
+Anantara Kihavah stargazing: https://www.anantara.com/en/the-maldives/experiences/stargazing-at-kihavah
+
+Photography: generated with imagegen. Project assets: theme-coral.webp, theme-summer.webp, theme-woodland.webp, theme-starlight.webp, theme-explorers.webp, theme-moonlit.webp.
+
+Each theme has a persisted JSON room profile, name and image path, allowing independent content rather than one shared themed profile.

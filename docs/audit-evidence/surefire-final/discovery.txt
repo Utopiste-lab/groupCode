@@ -1,0 +1,27 @@
+{'tests': '26', 'failures': '0', 'errors': '0', 'skipped': '0', 'time': '23.056'}
+TC10_capacityReductionAndThreeGuestBookingSerialize 0.607 PASS
+TC10_capacityReductionCannotInvalidateConfirmedFutureStay 0.335 PASS
+TC03_registrationHashAndAuthentication 0.557 PASS
+TC06_ownershipAndLifecycle 0.273 PASS
+TC05_twoConcurrentCreatesAndExactExpiry 0.252 PASS
+TC11_manualStatusAndDerivedOccupancy 0.27 PASS
+TCNFR01_hundredSearchesAndTenConcurrentUsers 1.777 PASS
+TC13_unknownSmtpOutcomeIsNotRetriedAndHasDistinctState 0.413 PASS
+TC08_q6AmountMismatchAndPrecision 0.322 PASS
+TC14_requestBoundariesAndStaffUpdates 0.354 PASS
+TCNFR03_databaseConstraintsAndRollback 0.386 PASS
+TC10_staffCrudAndHistoricalSnapshots 0.348 PASS
+TC13_lateConfirmationCatchUpSurvivesMidnight 0.327 PASS
+TCNFR02_csrfAuthenticationAndRoleIsolation 0.631 PASS
+TC13_schedulerDispatchesAnExistingReadyReminder 0.318 PASS
+TC13_oldLeaseCannotWriteDuringANewRetryLease 0.313 PASS
+TC12_staffFiltersAndAuthorization 0.239 PASS
+TC13_reminderSuccessFencingAndAmbiguousOutcomes 0.305 PASS
+TCNFR04_mvcCorePagesAndForms 0.869 PASS
+TC02_detailsAndMemberPrice 0.29 PASS
+TC07_failedPaymentAndConcurrentDuplicateReceipts 0.241 PASS
+TC10_capacityEditCannotInvalidateExistingHoldAndPaymentRechecksGuests 0.219 PASS
+TC01_searchAndDateBoundaries 0.199 PASS
+TC13_reminderCatchUpRetriesAcrossMidnightAndBudget 0.262 PASS
+TC04_membershipSimulationAndSeparation 0.205 PASS
+TC09_q6ExactMethodAndFlag 0.203 PASS

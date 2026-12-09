@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Special requests')}"><title>Special requests</title></head>
+<body class="staff-page">
+<div class="staff-shell">
+  <aside th:replace="~{layout :: staffNav('requests')}"></aside>
+  <main id="main" class="staff-main">
+    <header class="staff-page-heading">
+      <div><h1>Special requests</h1><p>Review guest notes and record the handling status.</p></div>
+      
+    </header>
+    <div th:replace="~{layout :: error}"></div>
+    <p th:if="${requests.isEmpty()}" class="staff-panel empty-state">No special requests have been submitted.</p>
+    <div th:unless="${requests.isEmpty()}" class="staff-panel table-panel">
+      <div class="table-panel-heading"><h2>Guest requests</h2><span th:text="${requests.size() + (requests.size() == 1 ? ' request' : ' requests')}"></span></div>
+      <div class="table-responsive admin-scroll" role="region" aria-label="Guest requests table" tabindex="0">
+        <table class="table align-middle admin-table requests-table">
+          <thead><tr><th scope="col">Booking</th><th scope="col">Request</th><th scope="col">Handling status</th><th scope="col">Update status</th></tr></thead>
+          <tbody><tr th:each="request : ${requests}">
+            <th scope="row"><a th:href="@{/staff/bookings(bookingId=${request.bookingId()})}" th:text="${'#' + request.bookingId()}"></a></th>
+            <td class="note" th:text="${request.text()}"></td>
+            <td><span class="status-chip" th:attr="data-status=${request.status()}" th:text="${#strings.replace(request.status().name(),'_',' ')}"></span></td>
+            <td><form class="table-form" method="post" th:action="@{/staff/requests/{id}(id=${request.id()})}">
+              <label class="visually-hidden" th:for="${'request-status-' + request.id()}" th:text="${'Status for booking ' + request.bookingId()}"></label>
+              <select class="form-select" name="status" th:id="${'request-status-' + request.id()}">
+                <option th:each="item : ${statuses}" th:value="${item}" th:text="${#strings.replace(item.name(),'_',' ')}" th:selected="${item == request.status()}"></option>
+              </select><button class="btn btn-outline-primary btn-sm">Save</button>
+            </form></td>
+          </tr></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+</div>
+</body>
+</html>

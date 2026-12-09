@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(title)">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#183a2e">
+  <title th:text="${title + ' | Möbius Resort'}">Möbius Resort</title>
+  <style>@view-transition { navigation: auto; } @media(prefers-reduced-motion:reduce) { @view-transition { navigation: none; } }</style>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" th:href="@{/webjars/bootstrap/5.3.3/css/bootstrap.min.css}">
+  <link rel="stylesheet" th:href="@{/style.css}">
+  <style th:if="${viewer != null and viewer.role() == 'STAFF'}">@view-transition { navigation: none; } ::view-transition-old(root), ::view-transition-new(root) { animation: none; }</style>
+  <script defer th:src="@{/webjars/group8-resort/site.js}"></script>
+</head>
+<body>
+<header class="site-header" th:fragment="siteHeader">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <nav class="shell site-navigation" aria-label="Main navigation">
+    <a class="wordmark" th:href="@{/}"><span class="brand-mark" aria-hidden="true">∞</span><span>Möbius Resort</span></a>
+    <div class="site-links">
+      <a th:href="@{/}">Home</a>
+      <a th:href="@{/rooms}">Book a Stay</a>
+      <a th:href="@{/customer/membership}">Membership</a>
+    </div>
+    <div class="site-account">
+      <a th:if="${viewer != null and viewer.role() == 'CUSTOMER'}" th:href="@{/customer}">My account</a>
+      <a th:if="${viewer != null and viewer.role() == 'STAFF'}" th:href="@{/staff}">Staff dashboard</a>
+      <a th:if="${viewer == null}" th:href="@{/register}">Register</a>
+      <a class="nav-action" th:if="${viewer == null}" th:href="@{/login}">Sign in</a>
+      <form th:if="${viewer != null}" method="post" th:action="@{/logout}">
+        <button type="submit" class="nav-action">Sign out</button>
+      </form>
+    </div>
+  </nav>
+</header>
+<footer class="site-footer" th:fragment="siteFooter">
+  <div class="shell footer-inner">
+    <a class="wordmark" th:href="@{/}"><span class="brand-mark" aria-hidden="true">∞</span><span>Möbius Resort</span></a>
+    <nav aria-label="Footer navigation">
+      <a th:href="@{/rooms}">Rooms</a>
+    </nav>
+  </div>
+</footer>
+<aside class="staff-sidebar" th:fragment="staffNav(active)">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="staff-brand">
+    <a class="wordmark" th:href="@{/staff}"><span class="brand-mark" aria-hidden="true">∞</span><span>Möbius Resort</span></a>
+    <span>Staff console</span>
+  </div>
+  <nav class="staff-navigation" aria-label="Staff navigation">
+    <a th:href="@{/staff}" th:attr="aria-current=${active == 'overview' ? 'page' : null}">Overview</a>
+    <a th:href="@{/staff/rooms}" th:attr="aria-current=${active == 'rooms' ? 'page' : null}">Room management</a>
+    <a th:href="@{/staff/bookings}" th:attr="aria-current=${active == 'bookings' ? 'page' : null}">Booking management</a>
+    <a th:href="@{/staff/requests}" th:attr="aria-current=${active == 'requests' ? 'page' : null}">Special requests</a>
+  </nav>
+  <div class="staff-sidebar-actions">
+    <a th:href="@{/}">Visit resort site <span aria-hidden="true">↗</span></a>
+    <form method="post" th:action="@{/logout}"><button type="submit" class="nav-action">Sign out</button></form>
+  </div>
+</aside>
+<div th:fragment="error" th:if="${error != null}" class="alert alert-danger" role="alert" th:text="${error}"></div>
+<div th:fragment="methods">
+  <label for="payment-method" class="form-label">Payment method (required)</label>
+  <select id="payment-method" name="method" class="form-select" required>
+    <option value="">Choose a method</option><option>Alipay</option><option>Wechat</option>
+  </select>
+</div>
+</body>
+</html>
+
+
+

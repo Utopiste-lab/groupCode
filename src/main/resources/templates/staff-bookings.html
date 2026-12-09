@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Booking management')}"><title>Booking management</title></head>
+<body class="staff-page">
+<div class="staff-shell">
+  <aside th:replace="~{layout :: staffNav('bookings')}"></aside>
+  <main id="main" class="staff-main">
+    <header class="staff-page-heading">
+      <div><h1>Booking management</h1><p>Find reservations by booking ID, customer, stay date or status.</p></div>
+      
+    </header>
+    <div th:replace="~{layout :: error}"></div>
+    <form class="staff-panel staff-filters booking-filters" method="get" th:action="@{/staff/bookings}">
+      <label>Booking ID<input class="form-control" type="number" min="1" name="bookingId" th:value="${filter.bookingId()}"></label>
+      <label>Customer name or email<input class="form-control" name="customer" th:value="${filter.customer()}"></label>
+      <label>Stay date<input class="form-control" type="text" data-calendar placeholder="YYYY-MM-DD" pattern="[0-9]{4}-[0-9]{2}-[0-9]{2}" autocomplete="off" name="date" th:value="${filter.date()}"></label>
+      <div><label for="booking-status">Status</label><select id="booking-status" class="form-select" name="status"><option value="">All statuses</option>
+        <option th:each="item : ${statuses}" th:value="${item}" th:text="${#strings.replace(item.name(),'_',' ')}" th:selected="${item == filter.status()}"></option>
+      </select></div>
+      <button class="btn btn-primary">Search bookings</button>
+    </form>
+    <p th:if="${bookings.isEmpty()}" class="staff-panel empty-state" role="status">No bookings match.</p>
+    <div th:unless="${bookings.isEmpty()}" class="staff-panel table-panel">
+      <div class="table-panel-heading"><h2>Reservations</h2><span th:text="${bookings.size() + (bookings.size() == 1 ? ' booking' : ' bookings')}"></span></div>
+      <div class="table-responsive admin-scroll" role="region" aria-label="Reservations table" tabindex="0">
+        <table class="table align-middle admin-table bookings-table">
+          <thead><tr><th scope="col">ID</th><th scope="col">Customer</th><th scope="col">Room</th><th scope="col">Check-in</th><th scope="col">Check-out</th><th scope="col">Total</th><th scope="col">Status</th></tr></thead>
+          <tbody><tr th:each="row : ${bookings}" th:with="booking=${row.booking()}">
+            <th scope="row" th:text="${booking.id()}"></th>
+            <td><strong th:text="${row.customerName()}"></strong><span class="cell-secondary" th:text="${row.customerEmail()}"></span></td>
+            <td th:text="${booking.roomNumber()}"></td><td class="tabular" th:text="${booking.dates().checkIn()}"></td>
+            <td class="tabular" th:text="${booking.dates().checkOut()}"></td><td class="tabular" th:text="${'CNY ' + booking.quotedTotal().toPlainString()}"></td>
+            <td><span class="status-chip" th:attr="data-status=${booking.status()}" th:text="${#strings.replace(booking.status().name(),'_',' ')}"></span></td>
+          </tr></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+</div>
+</body>
+</html>
